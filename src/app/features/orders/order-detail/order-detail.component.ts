@@ -1,0 +1,61 @@
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { AuthService, OrderStore, RiskService, SEED_USERS } from '@core/services';
+import {
+  ProductionStage,
+  STAGE_LABELS,
+  STAGE_ORDER,
+} from '@core/models';
+
+/** Fiche détaillée d'une commande : informations, risque, historique, action. */
+@Component({
+  selector: 'app-order-detail',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, DatePipe],
+  templateUrl: './order-detail.component.html',
+  styleUrl: './order-detail.component.scss',
+})
+export class OrderDetailComponent {
+  private readonly store = inject(OrderStore);
+  private readonly risk = inject(RiskService);
+  private readonly auth = inject(AuthService);
+
+  /** Lié automatiquement au paramètre de route `:id` (withComponentInputBinding). */
+  readonly id = input.required<string>();
+
+  protected readonly stageLabels = STAGE_LABELS;
+
+  protected readonly order = computed(() =>
+    this.store.orders().find((o) => o.id === this.id())
+  );
+
+  protected readonly assessment = computed(() => {
+    const order = this.order();
+    return order ? this.risk.assess(order) : null;
+  });
+
+  /** Étape suivante dans la chaîne, ou null si déjà terminée. */
+  protected readonly nextStage = computed<ProductionStage | null>(() => {
+    const order = this.order();
+    if (!order) {
+      return null;
+    }
+    const idx = STAGE_ORDER.indexOf(order.stage);
+    return idx < STAGE_ORDER.length - 1 ? STAGE_ORDER[idx + 1] : null;
+  });
+
+  protected userName(userId: string): string {
+    return SEED_USERS.find((u) => u.id === userId)?.name ?? 'Inconnu';
+  }
+
+  protected advance(): void {
+    const order = this.order();
+    const next = this.nextStage();
+    const userId = this.auth.currentUser()?.id ?? 'unknown';
+    if (order && next) {
+      this.store.moveToStage(order.id, next, userId);
+    }
+  }
+}

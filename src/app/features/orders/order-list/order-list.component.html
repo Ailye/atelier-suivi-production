@@ -1,0 +1,55 @@
+<header class="page-head">
+  <h1>Commandes</h1>
+  <p class="page-head__sub">{{ rows().length }} commande(s) affichée(s)</p>
+</header>
+
+<div class="toolbar">
+  <input
+    type="search"
+    class="search"
+    placeholder="Rechercher (référence, client, produit)…"
+    [value]="filters().search"
+    (input)="onSearch($any($event.target).value)"
+  />
+  <div class="chips">
+    @for (opt of stageOptions; track opt.value) {
+      <button
+        type="button"
+        class="chip"
+        [class.is-active]="filters().stage === opt.value"
+        (click)="onStage(opt.value)"
+      >
+        {{ opt.label }}
+      </button>
+    }
+  </div>
+</div>
+
+@if (rows().length === 0) {
+  <p class="empty">Aucune commande ne correspond à ces critères.</p>
+} @else {
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Référence</th>
+        <th>Client</th>
+        <th>Produit</th>
+        <th class="num">Qté</th>
+        <th>Étape</th>
+        <th>Risque</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.order.id) {
+        <tr [routerLink]="['/orders', row.order.id]" class="row">
+          <td class="numeric strong">{{ row.order.reference }}</td>
+          <td>{{ row.order.customer }}</td>
+          <td class="muted">{{ row.order.product }}</td>
+          <td class="num numeric">{{ row.order.quantity }}</td>
+          <td><app-status-badge [stage]="row.order.stage" /></td>
+          <td><app-risk-badge [level]="row.riskLevel" [reason]="row.riskReason" /></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

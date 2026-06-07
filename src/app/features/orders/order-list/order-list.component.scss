@@ -1,0 +1,48 @@
+.page-head { margin-bottom: var(--space-lg); }
+.page-head h1 { font-size: var(--fs-xl); }
+.page-head__sub { color: var(--color-text-muted); font-size: var(--fs-sm); margin: var(--space-2xs) 0 0; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-bottom: var(--space-lg); }
+.search {
+  flex: 1;
+  min-width: 240px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  background: var(--color-surface);
+}
+.search:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.chip {
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+.chip.is-active { background: var(--color-ink); color: var(--color-text-invert); border-color: var(--color-ink); }
+
+.empty { color: var(--color-text-muted); font-size: var(--fs-sm); }
+
+.table { width: 100%; border-collapse: collapse; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.table th {
+  text-align: left;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+}
+.table td { padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-border); font-size: var(--fs-sm); }
+.table tbody tr:last-child td { border-bottom: none; }
+.row { cursor: pointer; }
+.row:hover td { background: var(--color-surface-2); }
+.strong { font-weight: var(--fw-semibold); }
+.muted { color: var(--color-text-muted); }
+.num { text-align: right; }

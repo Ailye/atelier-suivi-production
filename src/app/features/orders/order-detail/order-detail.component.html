@@ -1,0 +1,59 @@
+@if (order(); as o) {
+  <a routerLink="/orders" class="back">← Toutes les commandes</a>
+
+  <header class="detail-head">
+    <div>
+      <h1 class="numeric">{{ o.reference }}</h1>
+      <p class="detail-head__sub">{{ o.customer }}</p>
+    </div>
+    @if (nextStage(); as next) {
+      <button type="button" class="btn btn--primary" (click)="advance()">
+        Passer à : {{ stageLabels[next] }}
+      </button>
+    } @else {
+      <span class="done-flag">Production terminée ✓</span>
+    }
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2 class="panel__title">Détails</h2>
+      <dl class="facts">
+        <div><dt>Produit</dt><dd>{{ o.product }}</dd></div>
+        <div><dt>Quantité</dt><dd class="numeric">{{ o.quantity }}</dd></div>
+        <div><dt>Priorité</dt><dd>{{ o.priority === 'high' ? 'Haute' : 'Standard' }}</dd></div>
+        <div><dt>Étape actuelle</dt><dd>{{ stageLabels[o.stage] }}</dd></div>
+        <div><dt>Échéance</dt><dd>{{ o.dueDate | date: 'dd/MM/yyyy' }}</dd></div>
+      </dl>
+
+      @if (assessment(); as a) {
+        <div class="risk-callout" [attr.data-level]="a.level">
+          <span class="risk-callout__label">Risque de retard</span>
+          <span class="risk-callout__reason">{{ a.reason }}</span>
+        </div>
+      }
+    </section>
+
+    <section class="panel">
+      <h2 class="panel__title">Historique</h2>
+      <ol class="timeline">
+        @for (entry of o.history; track entry.at) {
+          <li class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__body">
+              <span class="timeline__stage">{{ stageLabels[entry.stage] }}</span>
+              <span class="timeline__meta">
+                {{ entry.at | date: 'dd/MM/yyyy à HH:mm' }} · {{ userName(entry.byUserId) }}
+              </span>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
+} @else {
+  <div class="not-found">
+    <p>Commande introuvable.</p>
+    <a routerLink="/orders" class="btn btn--ghost">Retour à la liste</a>
+  </div>
+}
