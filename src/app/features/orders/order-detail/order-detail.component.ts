@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, OrderStore, RiskService, SEED_USERS } from '@core/services';
@@ -25,6 +25,9 @@ export class OrderDetailComponent {
 
   /** Suppression réservée à l'administrateur (cf. AuthService.canDeleteOrders). */
   protected readonly canDelete = computed(() => this.auth.canDeleteOrders());
+
+  /** Demande de confirmation en cours avant suppression définitive. */
+  protected readonly confirmingDelete = signal(false);
 
   /** Lié automatiquement au paramètre de route `:id` (withComponentInputBinding). */
   readonly id = input.required<string>();
@@ -63,7 +66,15 @@ export class OrderDetailComponent {
     }
   }
 
-  protected remove(): void {
+  protected askDelete(): void {
+    this.confirmingDelete.set(true);
+  }
+
+  protected cancelDelete(): void {
+    this.confirmingDelete.set(false);
+  }
+
+  protected confirmDelete(): void {
     const order = this.order();
     if (order && this.auth.canDeleteOrders()) {
       this.store.deleteOrder(order.id);

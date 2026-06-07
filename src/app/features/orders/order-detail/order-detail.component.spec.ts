@@ -91,7 +91,7 @@ describe('OrderDetailComponent', () => {
   it('does not delete when the user lacks permission', () => {
     const target = store.orders()[0];
     withId(target.id);
-    component['remove']();
+    component['confirmDelete']();
     expect(store.getById(target.id)).toBeDefined();
   });
 });
@@ -166,22 +166,47 @@ describe('OrderDetailComponent (administrator)', () => {
     expect(text).toContain('Supprimer');
   });
 
-  it('deletes the order and returns to the list', () => {
+  it('asks for confirmation before deleting', () => {
+    const target = store.orders()[0];
+    withId(target.id);
+
+    component['askDelete']();
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Confirmer');
+    expect(text).toContain('Annuler');
+    expect(store.getById(target.id)).toBeDefined(); // not deleted yet
+  });
+
+  it('cancels the deletion and keeps the order', () => {
+    const target = store.orders()[0];
+    withId(target.id);
+
+    component['askDelete']();
+    component['cancelDelete']();
+
+    expect(component['confirmingDelete']()).toBe(false);
+    expect(store.getById(target.id)).toBeDefined();
+  });
+
+  it('deletes the order after confirmation and returns to the list', () => {
     const router = TestBed.inject(Router);
     const navigate = jest.spyOn(router, 'navigate').mockResolvedValue(true);
     const target = store.orders()[0];
     withId(target.id);
 
-    component['remove']();
+    component['askDelete']();
+    component['confirmDelete']();
 
     expect(store.getById(target.id)).toBeUndefined();
     expect(navigate).toHaveBeenCalledWith(['/orders']);
   });
 
-  it('does nothing when removing an unknown order', () => {
+  it('does nothing when confirming deletion of an unknown order', () => {
     const before = store.orders().length;
     withId('does-not-exist');
-    component['remove']();
+    component['confirmDelete']();
     expect(store.orders().length).toBe(before);
   });
 });

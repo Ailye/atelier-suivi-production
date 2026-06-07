@@ -15,7 +15,15 @@
         <span class="done-flag">Production terminée ✓</span>
       }
       @if (canDelete()) {
-        <button type="button" class="btn btn--danger" (click)="remove()">Supprimer</button>
+        @if (confirmingDelete()) {
+          <span class="confirm">
+            <span class="confirm__label">Supprimer cette commande ?</span>
+            <button type="button" class="btn btn--danger" (click)="confirmDelete()">Confirmer</button>
+            <button type="button" class="btn btn--ghost" (click)="cancelDelete()">Annuler</button>
+          </span>
+        } @else {
+          <button type="button" class="btn btn--danger" (click)="askDelete()">Supprimer</button>
+        }
       }
     </div>
   </header>
