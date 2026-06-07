@@ -1,0 +1,14 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+.badge[data-stage='todo'] { background: var(--color-todo-soft); color: var(--color-todo); }
+.badge[data-stage='cutting'],
+.badge[data-stage='assembly'] { background: var(--color-progress-soft); color: var(--color-progress); }
+.badge[data-stage='quality_control'] { background: var(--color-accent-soft); color: var(--color-accent); }
+.badge[data-stage='done'] { background: var(--color-done-soft); color: var(--color-done); }

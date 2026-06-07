@@ -1,0 +1,38 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand__mark">▣</span>
+      <span class="brand__name">Atelier</span>
+    </div>
+    <nav class="nav">
+      <a routerLink="/dashboard" routerLinkActive="is-active" class="nav__link">
+        Tableau de bord
+      </a>
+      <a routerLink="/board" routerLinkActive="is-active" class="nav__link">
+        Board production
+      </a>
+      <a routerLink="/orders" routerLinkActive="is-active" class="nav__link">
+        Commandes
+      </a>
+    </nav>
+    <div class="sidebar__footer">Suivi de production · démo</div>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <div class="header__spacer"></div>
+      @if (user(); as u) {
+        <div class="user">
+          <div class="user__meta">
+            <span class="user__name">{{ u.name }}</span>
+            <span class="user__role">{{ roleLabels[u.role] }}</span>
+          </div>
+          <button type="button" class="btn btn--ghost" (click)="logout()">Déconnexion</button>
+        </div>
+      }
+    </header>
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

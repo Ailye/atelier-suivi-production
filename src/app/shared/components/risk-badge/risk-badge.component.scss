@@ -1,0 +1,14 @@
+.risk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.risk[data-level='low'] { background: var(--color-risk-low-soft); color: var(--color-risk-low); }
+.risk[data-level='medium'] { background: var(--color-risk-medium-soft); color: var(--color-risk-medium); }
+.risk[data-level='high'] { background: var(--color-risk-high-soft); color: var(--color-risk-high); }
