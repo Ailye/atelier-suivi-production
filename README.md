@@ -1,5 +1,7 @@
 # Atelier — Suivi de production
 
+[![Deploy to GitHub Pages](https://github.com/Ailye/atelier-suivi-production/actions/workflows/deploy.yml/badge.svg)](https://github.com/Ailye/atelier-suivi-production/actions/workflows/deploy.yml)
+
 Outil de suivi de production / commandes. Projet de démonstration servant de
 pièce de portfolio (front **Angular 20**, architecture propre, **100 % de
 couverture de tests**, CI/CD).
