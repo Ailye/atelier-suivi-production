@@ -1,0 +1,23 @@
+<div class="login">
+  <div class="login__panel">
+    <div class="brand">
+      <span class="brand__mark">▣</span>
+      <span class="brand__name">Atelier</span>
+    </div>
+    <h1 class="login__title">Suivi de production</h1>
+    <p class="login__sub">Choisissez un profil pour accéder à la démonstration.</p>
+
+    <div class="profiles">
+      @for (user of users; track user.id) {
+        <button type="button" class="profile" (click)="selectUser(user)">
+          <span class="profile__avatar" aria-hidden="true">{{ user.name.charAt(0) }}</span>
+          <span class="profile__meta">
+            <span class="profile__name">{{ user.name }}</span>
+            <span class="profile__role">{{ roleLabels[user.role] }}</span>
+          </span>
+          <span class="profile__arrow" aria-hidden="true">→</span>
+        </button>
+      }
+    </div>
+  </div>
+</div>
