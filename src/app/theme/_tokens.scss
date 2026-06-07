@@ -1,0 +1,89 @@
+// =============================================================
+// Design tokens — source unique de vérité pour toute la UI.
+// Aucune valeur brute (hex, px de couleur, etc.) ailleurs dans
+// l'app : on importe et on utilise ces variables. (cf. CLAUDE.md)
+// Direction esthétique : industriel / utilitaire raffiné —
+// papier chaud, ardoise profonde, orange "signal" comme accent.
+// =============================================================
+
+:root {
+  // ---- Couleurs : base ----
+  --color-ink: #14181f;            // sidebar / surfaces sombres
+  --color-ink-2: #1d232d;          // élévation sur fond sombre
+  --color-canvas: #f4f1ea;         // fond applicatif (papier chaud)
+  --color-surface: #ffffff;        // cartes
+  --color-surface-2: #faf8f3;      // cartes secondaires
+  --color-border: #e3ddd0;         // séparateurs sur papier
+  --color-border-strong: #cfc7b6;
+
+  // ---- Couleurs : texte ----
+  --color-text: #1a1f27;
+  --color-text-muted: #6b7280;
+  --color-text-invert: #f4f1ea;
+  --color-text-invert-muted: #9aa3b0;
+
+  // ---- Accent (marque / actions primaires) ----
+  --color-accent: #d9480f;         // orange brûlé "signal"
+  --color-accent-hover: #b93c0b;
+  --color-accent-soft: #fbe6da;
+
+  // ---- Couleurs sémantiques de statut ----
+  --color-todo: #6b7280;
+  --color-todo-soft: #eef0f2;
+  --color-progress: #2563eb;
+  --color-progress-soft: #e4ecfd;
+  --color-blocked: #dc2626;
+  --color-blocked-soft: #fde4e4;
+  --color-done: #16a34a;
+  --color-done-soft: #e3f5e9;
+
+  // ---- Risque (fonctionnalité "à risque de retard") ----
+  --color-risk-high: #dc2626;
+  --color-risk-high-soft: #fde4e4;
+  --color-risk-medium: #d9480f;
+  --color-risk-medium-soft: #fbe6da;
+  --color-risk-low: #16a34a;
+  --color-risk-low-soft: #e3f5e9;
+
+  // ---- Typographie ----
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2.25rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  // ---- Espacements ----
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  // ---- Rayons ----
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  // ---- Ombres ----
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.06);
+  --shadow-md: 0 4px 16px rgba(20, 24, 31, 0.08);
+  --shadow-lg: 0 12px 32px rgba(20, 24, 31, 0.12);
+
+  // ---- Layout ----
+  --sidebar-w: 248px;
+  --header-h: 64px;
+  --content-max: 1280px;
+}

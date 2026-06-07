@@ -1,0 +1,12 @@
+/node_modules
+/dist
+/out-tsc
+/coverage
+.angular/
+*.log
+.DS_Store
+.env
+.env.local
+
+# Internal handoff notes — kept local, not published
+/DECISIONS.md
