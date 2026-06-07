@@ -1,0 +1,36 @@
+<header class="page-head">
+  <h1>Tableau de bord</h1>
+  <p class="page-head__sub">Suivi de l'atelier en temps réel</p>
+</header>
+
+<section class="kpis">
+  <app-kpi-card label="Commandes totales" [value]="counts().total" />
+  <app-kpi-card label="En production" [value]="counts().active" tone="accent" />
+  <app-kpi-card label="Terminées" [value]="counts().done" />
+  <app-kpi-card label="En retard" [value]="counts().overdue" tone="danger" />
+</section>
+
+<section class="attention">
+  <div class="attention__head">
+    <h2>Commandes à surveiller</h2>
+    <span class="attention__hint">Détection automatique du risque de retard</span>
+  </div>
+
+  @if (attention().length === 0) {
+    <p class="empty">Aucune commande à risque. Tout est sous contrôle. ✓</p>
+  } @else {
+    <ul class="risk-list">
+      @for (item of attention(); track item.order.id) {
+        <li class="risk-row">
+          <a class="risk-row__main" [routerLink]="['/orders', item.order.id]">
+            <span class="risk-row__ref numeric">{{ item.order.reference }}</span>
+            <span class="risk-row__customer">{{ item.order.customer }}</span>
+          </a>
+          <app-status-badge [stage]="item.order.stage" />
+          <span class="risk-row__reason">{{ item.reason }}</span>
+          <app-risk-badge [level]="item.level" [reason]="item.reason" />
+        </li>
+      }
+    </ul>
+  }
+</section>
