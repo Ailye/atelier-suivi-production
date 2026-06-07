@@ -1,0 +1,20 @@
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+.card:active { cursor: grabbing; }
+.card--high { border-left: 3px solid var(--color-accent); }
+.card__head { display: flex; align-items: center; justify-content: space-between; }
+.card__ref { font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+.card__flag { color: var(--color-accent); font-size: var(--fs-xs); }
+.card__product { font-size: var(--fs-sm); font-weight: var(--fw-medium); margin: 0; }
+.card__customer { font-size: var(--fs-xs); color: var(--color-text-muted); margin: 0; }
+.card__foot { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-2xs); }
+.card__qty { font-size: var(--fs-xs); color: var(--color-text-muted); }

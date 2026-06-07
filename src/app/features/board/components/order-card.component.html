@@ -1,0 +1,14 @@
+<article class="card" [class.card--high]="order().priority === 'high'">
+  <header class="card__head">
+    <span class="card__ref numeric">{{ order().reference }}</span>
+    @if (order().priority === 'high') {
+      <span class="card__flag" title="Priorité haute">●</span>
+    }
+  </header>
+  <p class="card__product">{{ order().product }}</p>
+  <p class="card__customer">{{ order().customer }}</p>
+  <footer class="card__foot">
+    <span class="card__qty numeric">×{{ order().quantity }}</span>
+    <app-risk-badge [level]="riskLevel()" [reason]="riskReason()" />
+  </footer>
+</article>

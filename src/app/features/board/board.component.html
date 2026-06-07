@@ -1,0 +1,34 @@
+<header class="page-head">
+  <h1>Board production</h1>
+  <p class="page-head__sub">Glissez une commande pour la faire avancer d'une étape</p>
+</header>
+
+<div class="board" cdkDropListGroup>
+  @for (column of columns(); track column.stage) {
+    <section class="column">
+      <header class="column__head">
+        <span class="column__title">{{ column.label }}</span>
+        <span class="column__count numeric">{{ column.cards.length }}</span>
+      </header>
+      <div
+        class="column__drop"
+        cdkDropList
+        [id]="dropListId(column.stage)"
+        [cdkDropListData]="column.cards"
+        (cdkDropListDropped)="onDrop($event, column.stage)"
+      >
+        @for (card of column.cards; track card.order.id) {
+          <div cdkDrag [cdkDragData]="card" class="column__item">
+            <app-order-card
+              [order]="card.order"
+              [riskLevel]="card.riskLevel"
+              [riskReason]="card.riskReason"
+            />
+          </div>
+        } @empty {
+          <p class="column__empty">—</p>
+        }
+      </div>
+    </section>
+  }
+</div>
