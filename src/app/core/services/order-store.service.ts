@@ -89,4 +89,9 @@ export class OrderStore {
       })
     );
   }
+
+  /** Supprime définitivement une commande (action réservée à l'admin côté UI). */
+  deleteOrder(orderId: string): void {
+    this._orders.update((orders) => orders.filter((o) => o.id !== orderId));
+  }
 }

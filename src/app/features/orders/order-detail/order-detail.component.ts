@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService, OrderStore, RiskService, SEED_USERS } from '@core/services';
 import {
   ProductionStage,
@@ -21,6 +21,10 @@ export class OrderDetailComponent {
   private readonly store = inject(OrderStore);
   private readonly risk = inject(RiskService);
   private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  /** Suppression réservée à l'administrateur (cf. AuthService.canDeleteOrders). */
+  protected readonly canDelete = computed(() => this.auth.canDeleteOrders());
 
   /** Lié automatiquement au paramètre de route `:id` (withComponentInputBinding). */
   readonly id = input.required<string>();
@@ -56,6 +60,14 @@ export class OrderDetailComponent {
     const userId = this.auth.currentUser()?.id ?? 'unknown';
     if (order && next) {
       this.store.moveToStage(order.id, next, userId);
+    }
+  }
+
+  protected remove(): void {
+    const order = this.order();
+    if (order && this.auth.canDeleteOrders()) {
+      this.store.deleteOrder(order.id);
+      void this.router.navigate(['/orders']);
     }
   }
 }

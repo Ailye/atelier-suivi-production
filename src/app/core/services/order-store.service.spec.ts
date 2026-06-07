@@ -78,4 +78,18 @@ describe('OrderStore', () => {
     store.moveToStage('nope', ProductionStage.Done, 'u-op');
     expect(store.orders()).toEqual(snapshot);
   });
+
+  it('deletes an order by id', () => {
+    const target = store.orders()[0];
+    const before = store.orders().length;
+    store.deleteOrder(target.id);
+    expect(store.getById(target.id)).toBeUndefined();
+    expect(store.orders().length).toBe(before - 1);
+  });
+
+  it('ignores deletes for unknown order ids', () => {
+    const before = store.orders().length;
+    store.deleteOrder('nope');
+    expect(store.orders().length).toBe(before);
+  });
 });

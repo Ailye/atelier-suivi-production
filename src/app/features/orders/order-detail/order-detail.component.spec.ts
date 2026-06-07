@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { OrderDetailComponent } from './order-detail.component';
 import { OrderStore, RiskService, AuthService } from '@core/services';
 import { ProductionStage, STAGE_ORDER } from '@core/models';
@@ -16,7 +16,10 @@ describe('OrderDetailComponent', () => {
         provideRouter([]),
         OrderStore,
         RiskService,
-        { provide: AuthService, useValue: { currentUser: () => ({ id: 'u-op' }) } },
+        {
+          provide: AuthService,
+          useValue: { currentUser: () => ({ id: 'u-op' }), canDeleteOrders: () => false },
+        },
       ],
     }).compileComponents();
 
@@ -78,6 +81,19 @@ describe('OrderDetailComponent', () => {
     component['advance']();
     expect(store.orders().map((o) => o.stage)).toEqual(before);
   });
+
+  it('hides the delete action from an operator', () => {
+    withId(store.orders()[0].id);
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).not.toContain('Supprimer');
+  });
+
+  it('does not delete when the user lacks permission', () => {
+    const target = store.orders()[0];
+    withId(target.id);
+    component['remove']();
+    expect(store.getById(target.id)).toBeDefined();
+  });
 });
 
 describe('OrderDetailComponent (no authenticated user)', () => {
@@ -92,7 +108,10 @@ describe('OrderDetailComponent (no authenticated user)', () => {
         provideRouter([]),
         OrderStore,
         RiskService,
-        { provide: AuthService, useValue: { currentUser: () => null } },
+        {
+          provide: AuthService,
+          useValue: { currentUser: () => null, canDeleteOrders: () => false },
+        },
       ],
     }).compileComponents();
 
@@ -109,5 +128,60 @@ describe('OrderDetailComponent (no authenticated user)', () => {
     component['advance']();
 
     expect(store.getById(target.id)?.history.at(-1)?.byUserId).toBe('unknown');
+  });
+});
+
+describe('OrderDetailComponent (administrator)', () => {
+  let fixture: ComponentFixture<OrderDetailComponent>;
+  let component: OrderDetailComponent;
+  let store: OrderStore;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [OrderDetailComponent],
+      providers: [
+        provideRouter([]),
+        OrderStore,
+        RiskService,
+        {
+          provide: AuthService,
+          useValue: { currentUser: () => ({ id: 'u-admin' }), canDeleteOrders: () => true },
+        },
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(OrderDetailComponent);
+    component = fixture.componentInstance;
+    store = TestBed.inject(OrderStore);
+  });
+
+  function withId(id: string): void {
+    fixture.componentRef.setInput('id', id);
+    fixture.detectChanges();
+  }
+
+  it('shows the delete action to an administrator', () => {
+    withId(store.orders()[0].id);
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Supprimer');
+  });
+
+  it('deletes the order and returns to the list', () => {
+    const router = TestBed.inject(Router);
+    const navigate = jest.spyOn(router, 'navigate').mockResolvedValue(true);
+    const target = store.orders()[0];
+    withId(target.id);
+
+    component['remove']();
+
+    expect(store.getById(target.id)).toBeUndefined();
+    expect(navigate).toHaveBeenCalledWith(['/orders']);
+  });
+
+  it('does nothing when removing an unknown order', () => {
+    const before = store.orders().length;
+    withId('does-not-exist');
+    component['remove']();
+    expect(store.orders().length).toBe(before);
   });
 });

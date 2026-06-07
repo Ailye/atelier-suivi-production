@@ -6,13 +6,18 @@
       <h1 class="numeric">{{ o.reference }}</h1>
       <p class="detail-head__sub">{{ o.customer }}</p>
     </div>
-    @if (nextStage(); as next) {
-      <button type="button" class="btn btn--primary" (click)="advance()">
-        Passer à : {{ stageLabels[next] }}
-      </button>
-    } @else {
-      <span class="done-flag">Production terminée ✓</span>
-    }
+    <div class="detail-head__actions">
+      @if (nextStage(); as next) {
+        <button type="button" class="btn btn--primary" (click)="advance()">
+          Passer à : {{ stageLabels[next] }}
+        </button>
+      } @else {
+        <span class="done-flag">Production terminée ✓</span>
+      }
+      @if (canDelete()) {
+        <button type="button" class="btn btn--danger" (click)="remove()">Supprimer</button>
+      }
+    </div>
   </header>
 
   <div class="grid">

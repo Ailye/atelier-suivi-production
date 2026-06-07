@@ -45,6 +45,8 @@ button { font-family: inherit; cursor: pointer; }
 .btn--primary:hover { background: var(--color-accent-hover); }
 .btn--ghost { background: transparent; border-color: var(--color-border-strong); color: var(--color-text); }
 .btn--ghost:hover { background: var(--color-surface-2); }
+.btn--danger { background: transparent; border-color: var(--color-blocked); color: var(--color-blocked); }
+.btn--danger:hover { background: var(--color-blocked-soft); }
 
 // Drag & drop (CDK)
 .cdk-drag-preview {
